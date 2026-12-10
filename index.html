@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sour Hour · Episodes</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#020202;--ink:#f4f1e6;--soft:#c9c5b8;--g:#7cff2a;--y:#ffc83a;--o:#ff9614;--card:#0d0f0b}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'Fredoka',system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{text-align:center;border-bottom:3px solid var(--y);box-shadow:0 6px 24px -10px rgba(255,200,58,.5)}
+.hero img{width:min(560px,92%);height:auto;display:block;margin:0 auto}
+.hero h1{font-weight:600;font-size:clamp(22px,3.2vw,32px);line-height:1.2;margin:18px auto 0;max-width:720px;text-wrap:balance}
+.meta{color:var(--o);font-weight:600;font-size:14px;margin-top:14px}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.step{border:2px solid var(--g);border-radius:16px;padding:14px;text-align:left;box-shadow:0 0 14px rgba(124,255,42,.25)}
+.step:nth-child(n+3){border-color:var(--y);box-shadow:0 0 14px rgba(255,200,58,.25)}
+.step b{display:block;font-size:13px;color:var(--soft);font-weight:600}
+.step span{display:block;font-size:19px;font-weight:600;line-height:1.2;margin-top:2px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 22px}
+.experts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.ex{background:var(--card);border:2px solid var(--y);border-radius:18px;padding:18px}
+.ex .n{font-size:22px;font-weight:700;color:var(--y);line-height:1.15}
+.ex .h{color:var(--soft);font-size:14px;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:14px}
+.vc{background:var(--card);border:2px solid #1f2a17;border-radius:16px;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;overflow:hidden;display:flex;flex-direction:column}
+.vc:hover,.vc:focus-visible{border-color:var(--g);outline:none}
+.vc .th{aspect-ratio:16/9;background:#000 center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+.vc .th span{width:52px;height:52px;border-radius:50%;background:rgba(124,255,42,.9);display:flex;align-items:center;justify-content:center}
+.vc .tx{padding:12px 14px}
+.vc .t{font-weight:600;line-height:1.25;display:block}
+.vc .k{font-size:13px;color:var(--soft);display:block;margin-top:2px}
+.shelf{margin-top:34px}
+.shelf h3{font-size:20px;margin:0 0 12px;color:var(--g)}
+.empty{color:var(--soft)}
+dialog{border:0;padding:0;background:#000;color:var(--ink);width:min(1100px,94vw);border-radius:14px}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+.player{aspect-ratio:16/9;width:100%;background:#000}
+.player video,.player iframe{width:100%;height:100%;border:0;display:block}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}
+.pbar button{font:inherit;font-weight:600;background:var(--g);color:#071000;border:0;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
+footer{color:var(--soft);font-size:14px;text-align:center;border-top:1px solid #1d2119}
+@media(max-width:700px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<section class="band hero">
+  <div class="wrap">
+    <img src="sour-logo.jpg" alt="Sour Hour" width="1000" height="653">
+    <h1>A student-run talk show where middle schoolers cold-emailed experts, booked them, and interviewed them live</h1>
+    <div class="meta">Alpha SF Middle School · Session 2 · Socialization</div>
+    <div class="ladder" aria-label="How the guests got harder">
+      <div class="step"><b>Interview 1</b><span>LL students</span></div>
+      <div class="step"><b>Interview 2</b><span>Alpha staff</span></div>
+      <div class="step"><b>Interview 3</b><span>Any adult</span></div>
+      <div class="step"><b>Interview 4</b><span>An expert in their field</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Expert guests</h2>
+    <p class="sub">People our hosts found, cold-emailed and booked themselves.</p>
+    <div class="experts" id="experts"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Watch the episodes</h2>
+    <p class="sub">New episodes are added as they're finished.</p>
+    <div id="shelves"><p class="empty">Loading episodes…</p></div>
+  </div>
+</section>
+
+<footer class="band">Sour Hour is made by the Alpha SF middle school.</footer>
+
+<dialog id="dlg" aria-label="Episode player">
+  <div class="player" id="player"></div>
+  <div class="pbar"><span id="ptitle"></span><button type="button" id="pclose">Close</button></div>
+</dialog>
+
+<script>
+{
+  // Edit the expert list here as guests are confirmed.
+  const EXPERTS = [
+    { name: 'Coyote Peterson', about: 'Host of Brave Wilderness, YouTube’s biggest wildlife channel, with 21.8 million subscribers', host: 'Zach' },
+    { name: 'Ernie Batongmalaque', about: 'Competitive hunter', host: 'Zach' }
+  ];
+  const SHELVES = [
+    ['expert-full', 'Expert interviews'], ['expert-highlights', 'Expert interviews · Highlights'],
+    ['staff-full', 'Alpha staff interviews'], ['staff-highlights', 'Alpha staff interviews · Highlights'],
+    ['full', 'LL interviews'], ['highlights', 'LL interviews · Highlights']
+  ];
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  document.getElementById('experts').innerHTML = EXPERTS.map((e) =>
+    '<div class="ex"><div class="n">' + esc(e.name) + '</div><div>' + esc(e.about) + '</div><div class="h">Interviewed by ' + esc(e.host) + '</div></div>').join('');
+
+  let vids = [];
+  const dlg = document.getElementById('dlg'), player = document.getElementById('player');
+  function open(v) {
+    player.innerHTML = v.src
+      ? '<video controls autoplay playsinline src="' + esc(v.src) + '"></video>'
+      : '<iframe src="https://drive.google.com/file/d/' + encodeURIComponent(v.file) + '/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+    document.getElementById('ptitle').textContent = v.label;
+    dlg.showModal();
+  }
+  function close() { player.innerHTML = ''; dlg.close(); }
+  document.getElementById('pclose').addEventListener('click', close);
+  dlg.addEventListener('close', () => { player.innerHTML = ''; });
+
+  const VIDEOS = [
+{
+"id": "v0",
+"title": "Ellie on twirly dresses, big families, and a brand-new kitten",
+"shelf": "full",
+"label": "Sydney × Ellie",
+"src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/sydney-full-iZbq0P6P0LirqvXa7yHnFLXZJJ25ot.mp4",
+"thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/sydney-full-C55j5oBllCFsQ2CsPGFdQcK9DKbqJu.jpg"
+},
+{
+"id": "v1",
+"title": "Baby sister comes home: Ellie’s best moments",
+"shelf": "highlights",
+"label": "Sydney × Ellie",
+"src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/sydney-hl-ef7CT2BmUx0VWz2geaHjbjRVMkutWg.mp4",
+"thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/sydney-hl-DxDiv1b0TctNsmgxh2UchXBkKYZuA0.jpg"
+},
+{
+"id": "v2",
+"title": "Aly on town halls, classroom fines, and maybe becoming a lawyer",
+"shelf": "full",
+"label": "Mikko × Aly",
+"src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/mikko-full-dtPdQcJCmzKjgp6RuKp6xjc9lel3s6.mp4",
+"thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/mikko-full-lnLn4NRPVLNaVSDZhsmw4hFTYailzG.jpg"
+},
+{
+"id": "v3",
+"title": "Future lawyer? Aly’s best moments",
+"shelf": "highlights",
+"label": "Mikko × Aly",
+"src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/mikko-hl-8tx1PlV1L98i5pCO1IamsS4cVpETBw.mp4",
+"thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/mikko-hl-lFYA8HoAZOAcOUm2LhdgCIobq4lLUa.jpg"
+},
+{
+"id": "v4",
+"title": "Riaan on racetracks, a Goompter bear, and wanting to be a police officer",
+"shelf": "full",
+"label": "Hendrik × Riaan",
+"src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/hendrik-full-wABJkucJ1nyRRyfk0ecjEOGEuASJq8.mp4",
+"thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/hendrik-full-riOqn0HyCawxa3gx88XKTnuq2F5EM5.jpg"
+},
+{
+"id": "v5",
+"title": "The Goompter bear: Riaan’s best moments",
+"shelf": "highlights",
+"label": "Hendrik × Riaan",
+"src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/hendrik-hl-6NWlmIztKvq6oqxJqgbczSyLk206VO.mp4",
+"thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/hendrik-hl-hELBPu0ZiE70z6SFLNtmBok7Rg1ckq.jpg"
+},
+{
+"id": "v6",
+"title": "Arden on Lovey, Alaska, and magic tricks",
+"shelf": "full",
+"label": "Finley × Arden",
+"src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/finley-full-GEVSCc6pdaipo9Zyi7WvWqAcz70L8I.mp4",
+"thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/finley-full-5enj5grpxXSJ4AldQamWNLumqJHAEj.jpg"
+},
+{
+"id": "v7",
+"title": "They’re all named Lovey?! Arden’s best moments",
+"shelf": "highlights",
+"label": "Finley × Arden",
+"src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/finley-hl-7PC9wB29jVV69pRgG7rmWNTL0O0JOu.mp4",
+"thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/finley-hl-QRu0QeBJSWsH4UE0XRp9GZ5ZwkQ3Vl.jpg"
+},
+{
+"id": "v8",
+"title": "Ace on dinosaurs, Fast Math raids, and New Zealand",
+"shelf": "full",
+"label": "Aya × Ace",
+"src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/aya-full-RLjPpYNMf8IeDYjRrP98SDMtiKiWw8.mp4",
+"thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/aya-full-iZ0S14hnhKVT63N2qtcE58hZ7nPvRS.jpg"
+},
+{
+"id": "v9",
+"title": "Ace earned Thunderstruck: the best moments",
+"shelf": "highlights",
+"label": "Aya × Ace",
+"src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/aya-hl-L0CgLmsGZPSoVHFhlQOz9jWoX89IaD.mp4",
+"thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/aya-hl-d5uoWdUwmGQJg2rJEZvyHC3xz7wuXM.jpg"
+},
+{
+"id": "v10",
+"title": "Zach interviews Dash",
+"shelf": "full",
+"label": "Zach × Dash",
+"file": "1VR_5fXdt4rF6c12tuGHhcbIU_EzG0UTW"
+},
+{
+"id": "v11",
+"title": "Zach and Dash: the best moments",
+"shelf": "highlights",
+"label": "Zach × Dash",
+"file": "13oXm-9V86f8mGLBXgPh_E8sKZuseXt-8"
+},
+{
+"id": "v12",
+"title": "Zach interviews Enrique",
+"shelf": "staff-full",
+"label": "Zach × Enrique",
+"file": "1RYJuOzSIeQshnL0puwLFkh9UxY2Kyz3I"
+},
+{
+"id": "v13",
+"title": "Zach and Enrique: the best moments",
+"shelf": "staff-highlights",
+"label": "Zach × Enrique",
+"file": "149gWfZq0Uclarls5SK9qyfyG31MiTBtU"
+},
+{
+"id": "v14",
+"title": "Mikko interviews Jason",
+"shelf": "staff-full",
+"label": "Mikko × Jason",
+"file": "1HsdnWUbVm2re-PO5my-053j9hWjkR3Nt"
+},
+{
+"id": "v15",
+"title": "Mikko and Jason: the best moments",
+"shelf": "staff-highlights",
+"label": "Mikko × Jason",
+"file": "1eFCYp5FDsRtnzqQXRiMt1DkRcNLzQOBB"
+},
+{
+"id": "v16",
+"title": "Aya interviews Ree",
+"shelf": "staff-full",
+"label": "Aya × Ree",
+"file": "1Dk22AxuPN1mCRPYiq3RiL3wp9X-tYyYN"
+},
+{
+"id": "v17",
+"title": "Aya and Ree: the best moments",
+"shelf": "staff-highlights",
+"label": "Aya × Ree",
+"file": "1K4QxMGjO-6zRu2WGbkXF9c5vMmrK9qCq"
+},
+{
+"id": "v18",
+"title": "Sydney interviews Ruby",
+"shelf": "staff-full",
+"label": "Sydney × Ruby",
+"file": "1UGlTh162kZxjNQbIcdyequfbCGkwbvMy"
+},
+{
+"id": "v19",
+"title": "Sydney and Ruby: the best moments",
+"shelf": "staff-highlights",
+"label": "Sydney × Ruby",
+"file": "1ek6mKE-kSMplyFFfkTxIvVqI_XwxzfDr"
+},
+{
+"id": "v20",
+"title": "Finley interviews Derek",
+"shelf": "staff-full",
+"label": "Finley × Derek",
+"file": "1_qzhAT6UhxVBINmZp_OEQ1dXAkMqw67f"
+},
+{
+"id": "v21",
+"title": "Finley and Derek: the best moments",
+"shelf": "staff-highlights",
+"label": "Finley × Derek",
+"file": "15jWjP_xY-bTq0Z_TC1vIHz7FDxL4un1Z"
+},
+{
+"id": "v22",
+"title": "Hendrik and Carson: the best moments",
+"shelf": "staff-highlights",
+"label": "Hendrik × Carson",
+"file": "10fNskPnxMC6kHKvGKusNcDJ_DU_g52JG"
+}
+];
+  vids = VIDEOS;
+  {
+    const html = SHELVES.map(([key, name]) => {
+      const list = vids.filter((v) => v.shelf === key);
+      if (!list.length) return '';
+      return '<div class="shelf"><h3>' + esc(name) + '</h3><div class="grid">' + list.map((v) => {
+        const thumb = v.thumb || (v.file ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(v.file) + '&sz=w640' : '');
+        return '<button type="button" class="vc" data-id="' + esc(v.id) + '"><span class="th" style="background-image:url(&quot;' + esc(thumb) + '&quot;)"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="#071000"/></svg></span></span>' +
+          '<span class="tx"><span class="t">' + esc(v.title) + '</span><span class="k">' + esc(v.label) + '</span></span></button>';
+      }).join('') + '</div></div>';
+    }).join('');
+    const el = document.getElementById('shelves');
+    el.innerHTML = html || '<p class="empty">Episodes are coming soon.</p>';
+    el.querySelectorAll('[data-id]').forEach((b) => b.addEventListener('click', () => { const v = vids.find((x) => x.id === b.dataset.id); if (v) open(v); }));
+  }
+
+}
+</script>
+</body>
+</html>
