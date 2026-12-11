@@ -143,254 +143,270 @@ footer{color:var(--soft);font-size:14px;text-align:center;border-top:1px solid #
   dlg.addEventListener('close', () => { player.innerHTML = ''; });
 
   const VIDEOS = [
-{
-"title": "Zach interviews Coyote Peterson",
-"shelf": "expert-full",
-"label": "Zach × Coyote Peterson",
-"src": "v/zach-coyote.mp4",
-"thumb": "v/zach-coyote.jpg",
-"id": "v0"
-},
-{
-"title": "Zach interviews Ernie Batongmalaque",
-"shelf": "expert-full",
-"label": "Zach × Ernie Batongmalaque",
-"src": "v/zach-ernie-full.mp4",
-"thumb": "v/zach-ernie-full.jpg",
-"id": "v1"
-},
-{
-"title": "Sydney interviews Ryan Scura",
-"shelf": "expert-full",
-"label": "Sydney × Ryan Scura",
-"src": "v/sydney-expert-full.mp4",
-"thumb": "v/sydney-expert-full.jpg",
-"id": "v2"
-},
-{
-"title": "Zach and Ernie: the best moments",
-"shelf": "expert-highlights",
-"label": "Zach × Ernie Batongmalaque",
-"src": "v/zach-ernie-hl.mp4",
-"thumb": "v/zach-ernie-hl.jpg",
-"id": "v3"
-},
-{
-"title": "Sydney and Ryan Scura: the best moments",
-"shelf": "expert-highlights",
-"label": "Sydney × Ryan Scura",
-"src": "v/sydney-expert-hl.mp4",
-"thumb": "v/sydney-expert-hl.jpg",
-"id": "v4"
-},
-{
-"title": "Finley interviews Derek",
-"shelf": "staff-full",
-"label": "Finley × Derek",
-"src": "v/finley-derek-full.mp4",
-"thumb": "v/finley-derek-full.jpg",
-"id": "v5"
-},
-{
-"title": "Aya interviews Ree",
-"shelf": "staff-full",
-"label": "Aya × Ree",
-"src": "v/aya-ree-full.mp4",
-"thumb": "v/aya-ree-full.jpg",
-"id": "v6"
-},
-{
-"title": "Mikko interviews Jason",
-"shelf": "staff-full",
-"label": "Mikko × Jason",
-"src": "v/mikko-jason-full.mp4",
-"thumb": "v/mikko-jason-full.jpg",
-"id": "v7"
-},
-{
-"title": "Sydney interviews Ruby",
-"shelf": "staff-full",
-"label": "Sydney × Ruby",
-"src": "v/sydney-ruby-full.mp4",
-"thumb": "v/sydney-ruby-full.jpg",
-"id": "v8"
-},
-{
-"title": "Zach interviews Enrique",
-"shelf": "staff-full",
-"label": "Zach × Enrique",
-"src": "v/zach-enrique-full.mp4",
-"thumb": "v/zach-enrique-full.jpg",
-"id": "v9"
-},
-{
-"title": "Hendrik interviews Carson",
-"shelf": "staff-full",
-"label": "Hendrik × Carson",
-"src": "v/hendrik-carson-full.mp4",
-"thumb": "v/hendrik-carson-full.jpg",
-"id": "v10"
-},
-{
-"title": "Finley and Derek: the best moments",
-"shelf": "staff-highlights",
-"label": "Finley × Derek",
-"src": "v/finley-derek-hl.mp4",
-"thumb": "v/finley-derek-hl.jpg",
-"id": "v11"
-},
-{
-"title": "Aya and Ree: the best moments",
-"shelf": "staff-highlights",
-"label": "Aya × Ree",
-"src": "v/aya-ree-hl.mp4",
-"thumb": "v/aya-ree-hl.jpg",
-"id": "v12"
-},
-{
-"title": "Mikko and Jason: the best moments",
-"shelf": "staff-highlights",
-"label": "Mikko × Jason",
-"src": "v/mikko-jason-hl.mp4",
-"thumb": "v/mikko-jason-hl.jpg",
-"id": "v13"
-},
-{
-"title": "Sydney and Ruby: the best moments",
-"shelf": "staff-highlights",
-"label": "Sydney × Ruby",
-"src": "v/sydney-ruby-hl.mp4",
-"thumb": "v/sydney-ruby-hl.jpg",
-"id": "v14"
-},
-{
-"title": "Zach and Enrique: the best moments",
-"shelf": "staff-highlights",
-"label": "Zach × Enrique",
-"src": "v/zach-enrique-hl.mp4",
-"thumb": "v/zach-enrique-hl.jpg",
-"id": "v15"
-},
-{
-"title": "Hendrik and Carson: the best moments",
-"shelf": "staff-highlights",
-"label": "Hendrik × Carson",
-"src": "v/hendrik-carson-hl.mp4",
-"thumb": "v/hendrik-carson-hl.jpg",
-"id": "v16"
-},
-{
-"title": "Ellie on twirly dresses, big families, and a brand-new kitten",
-"shelf": "full",
-"label": "Sydney × Ellie",
-"src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/sydney-full-iZbq0P6P0LirqvXa7yHnFLXZJJ25ot.mp4",
-"thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/sydney-full-C55j5oBllCFsQ2CsPGFdQcK9DKbqJu.jpg",
-"id": "v17"
-},
-{
-"title": "Baby sister comes home: Ellie’s best moments",
-"shelf": "highlights",
-"label": "Sydney × Ellie",
-"src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/sydney-hl-ef7CT2BmUx0VWz2geaHjbjRVMkutWg.mp4",
-"thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/sydney-hl-DxDiv1b0TctNsmgxh2UchXBkKYZuA0.jpg",
-"id": "v18"
-},
-{
-"title": "Riaan on racetracks, a Goompter bear, and wanting to be a police officer",
-"shelf": "full",
-"label": "Hendrik × Riaan",
-"src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/hendrik-full-wABJkucJ1nyRRyfk0ecjEOGEuASJq8.mp4",
-"thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/hendrik-full-riOqn0HyCawxa3gx88XKTnuq2F5EM5.jpg",
-"id": "v19"
-},
-{
-"title": "The Goompter bear: Riaan’s best moments",
-"shelf": "highlights",
-"label": "Hendrik × Riaan",
-"src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/hendrik-hl-6NWlmIztKvq6oqxJqgbczSyLk206VO.mp4",
-"thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/hendrik-hl-hELBPu0ZiE70z6SFLNtmBok7Rg1ckq.jpg",
-"id": "v20"
-},
-{
-"title": "Arden on Lovey, Alaska, and magic tricks",
-"shelf": "full",
-"label": "Finley × Arden",
-"src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/finley-full-GEVSCc6pdaipo9Zyi7WvWqAcz70L8I.mp4",
-"thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/finley-full-5enj5grpxXSJ4AldQamWNLumqJHAEj.jpg",
-"id": "v21"
-},
-{
-"title": "They’re all named Lovey?! Arden’s best moments",
-"shelf": "highlights",
-"label": "Finley × Arden",
-"src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/finley-hl-7PC9wB29jVV69pRgG7rmWNTL0O0JOu.mp4",
-"thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/finley-hl-QRu0QeBJSWsH4UE0XRp9GZ5ZwkQ3Vl.jpg",
-"id": "v22"
-},
-{
-"title": "Ace on dinosaurs, Fast Math raids, and New Zealand",
-"shelf": "full",
-"label": "Aya × Ace",
-"src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/aya-full-RLjPpYNMf8IeDYjRrP98SDMtiKiWw8.mp4",
-"thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/aya-full-iZ0S14hnhKVT63N2qtcE58hZ7nPvRS.jpg",
-"id": "v23"
-},
-{
-"title": "Ace earned Thunderstruck: the best moments",
-"shelf": "highlights",
-"label": "Aya × Ace",
-"src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/aya-hl-L0CgLmsGZPSoVHFhlQOz9jWoX89IaD.mp4",
-"thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/aya-hl-d5uoWdUwmGQJg2rJEZvyHC3xz7wuXM.jpg",
-"id": "v24"
-},
-{
-"title": "Zach interviews Dash",
-"shelf": "full",
-"label": "Zach × Dash",
-"src": "v/zach-dash-full.mp4",
-"thumb": "v/zach-dash-full.jpg",
-"id": "v25"
-},
-{
-"title": "Zach and Dash: the best moments",
-"shelf": "highlights",
-"label": "Zach × Dash",
-"src": "v/zach-dash-hl.mp4",
-"thumb": "v/zach-dash-hl.jpg",
-"id": "v26"
-},
-{
-"title": "Mikko interviews his dad",
-"shelf": "adult-full",
-"label": "Mikko × his dad",
-"src": "v/mikko-dad-full.mp4",
-"thumb": "v/mikko-dad-full.jpg",
-"id": "v27"
-},
-{
-"title": "Aya interviews Derek",
-"shelf": "adult-full",
-"label": "Aya × Derek",
-"src": "v/aya-derek-full.mp4",
-"thumb": "v/aya-derek-full.jpg",
-"id": "v28"
-},
-{
-"title": "Mikko and his dad: the best moments",
-"shelf": "adult-highlights",
-"label": "Mikko × his dad",
-"src": "v/mikko-dad-hl.mp4",
-"thumb": "v/mikko-dad-hl.jpg",
-"id": "v29"
-},
-{
-"title": "Aya and Derek: the best moments",
-"shelf": "adult-highlights",
-"label": "Aya × Derek",
-"src": "v/aya-derek-hl.mp4",
-"thumb": "v/aya-derek-hl.jpg",
-"id": "v30"
-}
+  {
+    "title": "Zach interviews Coyote Peterson",
+    "shelf": "expert-full",
+    "label": "Zach × Coyote Peterson",
+    "src": "v/zach-coyote.mp4",
+    "thumb": "v/zach-coyote.jpg",
+    "id": "v0"
+  },
+  {
+    "title": "Zach interviews Ernie Batongmalaque",
+    "shelf": "expert-full",
+    "label": "Zach × Ernie Batongmalaque",
+    "src": "v/zach-ernie-full.mp4",
+    "thumb": "v/zach-ernie-full.jpg",
+    "id": "v1"
+  },
+  {
+    "title": "Sydney interviews Ryan Scura",
+    "shelf": "expert-full",
+    "label": "Sydney × Ryan Scura",
+    "src": "v/sydney-expert-full.mp4",
+    "thumb": "v/sydney-expert-full.jpg",
+    "id": "v2"
+  },
+  {
+    "title": "Zach and Ernie: the best moments",
+    "shelf": "expert-highlights",
+    "label": "Zach × Ernie Batongmalaque",
+    "src": "v/zach-ernie-hl.mp4",
+    "thumb": "v/zach-ernie-hl.jpg",
+    "id": "v3"
+  },
+  {
+    "title": "Sydney and Ryan Scura: the best moments",
+    "shelf": "expert-highlights",
+    "label": "Sydney × Ryan Scura",
+    "src": "v/sydney-expert-hl.mp4",
+    "thumb": "v/sydney-expert-hl.jpg",
+    "id": "v4"
+  },
+  {
+    "title": "Finley interviews Derek",
+    "shelf": "staff-full",
+    "label": "Finley × Derek",
+    "src": "v/finley-derek-full.mp4",
+    "thumb": "v/finley-derek-full.jpg",
+    "id": "v5"
+  },
+  {
+    "title": "Aya interviews Ree",
+    "shelf": "staff-full",
+    "label": "Aya × Ree",
+    "src": "v/aya-ree-full.mp4",
+    "thumb": "v/aya-ree-full.jpg",
+    "id": "v6"
+  },
+  {
+    "title": "Mikko interviews Jason",
+    "shelf": "staff-full",
+    "label": "Mikko × Jason",
+    "src": "v/mikko-jason-full.mp4",
+    "thumb": "v/mikko-jason-full.jpg",
+    "id": "v7"
+  },
+  {
+    "title": "Sydney interviews Ruby",
+    "shelf": "staff-full",
+    "label": "Sydney × Ruby",
+    "src": "v/sydney-ruby-full.mp4",
+    "thumb": "v/sydney-ruby-full.jpg",
+    "id": "v8"
+  },
+  {
+    "title": "Zach interviews Enrique",
+    "shelf": "staff-full",
+    "label": "Zach × Enrique",
+    "src": "v/zach-enrique-full.mp4",
+    "thumb": "v/zach-enrique-full.jpg",
+    "id": "v9"
+  },
+  {
+    "title": "Hendrik interviews Carson",
+    "shelf": "staff-full",
+    "label": "Hendrik × Carson",
+    "src": "v/hendrik-carson-full.mp4",
+    "thumb": "v/hendrik-carson-full.jpg",
+    "id": "v10"
+  },
+  {
+    "title": "Gibby interviews Muhammad",
+    "shelf": "staff-full",
+    "label": "Gibby × Muhammad",
+    "src": "v/gibby-muhammad-full.mp4",
+    "thumb": "v/gibby-muhammad-full.jpg",
+    "id": "v31"
+  },
+  {
+    "title": "Finley and Derek: the best moments",
+    "shelf": "staff-highlights",
+    "label": "Finley × Derek",
+    "src": "v/finley-derek-hl.mp4",
+    "thumb": "v/finley-derek-hl.jpg",
+    "id": "v11"
+  },
+  {
+    "title": "Aya and Ree: the best moments",
+    "shelf": "staff-highlights",
+    "label": "Aya × Ree",
+    "src": "v/aya-ree-hl.mp4",
+    "thumb": "v/aya-ree-hl.jpg",
+    "id": "v12"
+  },
+  {
+    "title": "Mikko and Jason: the best moments",
+    "shelf": "staff-highlights",
+    "label": "Mikko × Jason",
+    "src": "v/mikko-jason-hl.mp4",
+    "thumb": "v/mikko-jason-hl.jpg",
+    "id": "v13"
+  },
+  {
+    "title": "Sydney and Ruby: the best moments",
+    "shelf": "staff-highlights",
+    "label": "Sydney × Ruby",
+    "src": "v/sydney-ruby-hl.mp4",
+    "thumb": "v/sydney-ruby-hl.jpg",
+    "id": "v14"
+  },
+  {
+    "title": "Zach and Enrique: the best moments",
+    "shelf": "staff-highlights",
+    "label": "Zach × Enrique",
+    "src": "v/zach-enrique-hl.mp4",
+    "thumb": "v/zach-enrique-hl.jpg",
+    "id": "v15"
+  },
+  {
+    "title": "Hendrik and Carson: the best moments",
+    "shelf": "staff-highlights",
+    "label": "Hendrik × Carson",
+    "src": "v/hendrik-carson-hl.mp4",
+    "thumb": "v/hendrik-carson-hl.jpg",
+    "id": "v16"
+  },
+  {
+    "title": "Gibby and Muhammad: the best moments",
+    "shelf": "staff-highlights",
+    "label": "Gibby × Muhammad",
+    "src": "v/gibby-muhammad-hl.mp4",
+    "thumb": "v/gibby-muhammad-hl.jpg",
+    "id": "v32"
+  },
+  {
+    "title": "Ellie on twirly dresses, big families, and a brand-new kitten",
+    "shelf": "full",
+    "label": "Sydney × Ellie",
+    "src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/sydney-full-iZbq0P6P0LirqvXa7yHnFLXZJJ25ot.mp4",
+    "thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/sydney-full-C55j5oBllCFsQ2CsPGFdQcK9DKbqJu.jpg",
+    "id": "v17"
+  },
+  {
+    "title": "Baby sister comes home: Ellie’s best moments",
+    "shelf": "highlights",
+    "label": "Sydney × Ellie",
+    "src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/sydney-hl-ef7CT2BmUx0VWz2geaHjbjRVMkutWg.mp4",
+    "thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/sydney-hl-DxDiv1b0TctNsmgxh2UchXBkKYZuA0.jpg",
+    "id": "v18"
+  },
+  {
+    "title": "Riaan on racetracks, a Goompter bear, and wanting to be a police officer",
+    "shelf": "full",
+    "label": "Hendrik × Riaan",
+    "src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/hendrik-full-wABJkucJ1nyRRyfk0ecjEOGEuASJq8.mp4",
+    "thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/hendrik-full-riOqn0HyCawxa3gx88XKTnuq2F5EM5.jpg",
+    "id": "v19"
+  },
+  {
+    "title": "The Goompter bear: Riaan’s best moments",
+    "shelf": "highlights",
+    "label": "Hendrik × Riaan",
+    "src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/hendrik-hl-6NWlmIztKvq6oqxJqgbczSyLk206VO.mp4",
+    "thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/hendrik-hl-hELBPu0ZiE70z6SFLNtmBok7Rg1ckq.jpg",
+    "id": "v20"
+  },
+  {
+    "title": "Arden on Lovey, Alaska, and magic tricks",
+    "shelf": "full",
+    "label": "Finley × Arden",
+    "src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/finley-full-GEVSCc6pdaipo9Zyi7WvWqAcz70L8I.mp4",
+    "thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/finley-full-5enj5grpxXSJ4AldQamWNLumqJHAEj.jpg",
+    "id": "v21"
+  },
+  {
+    "title": "They’re all named Lovey?! Arden’s best moments",
+    "shelf": "highlights",
+    "label": "Finley × Arden",
+    "src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/finley-hl-7PC9wB29jVV69pRgG7rmWNTL0O0JOu.mp4",
+    "thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/finley-hl-QRu0QeBJSWsH4UE0XRp9GZ5ZwkQ3Vl.jpg",
+    "id": "v22"
+  },
+  {
+    "title": "Ace on dinosaurs, Fast Math raids, and New Zealand",
+    "shelf": "full",
+    "label": "Aya × Ace",
+    "src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/aya-full-RLjPpYNMf8IeDYjRrP98SDMtiKiWw8.mp4",
+    "thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/aya-full-iZ0S14hnhKVT63N2qtcE58hZ7nPvRS.jpg",
+    "id": "v23"
+  },
+  {
+    "title": "Ace earned Thunderstruck: the best moments",
+    "shelf": "highlights",
+    "label": "Aya × Ace",
+    "src": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/aya-hl-L0CgLmsGZPSoVHFhlQOz9jWoX89IaD.mp4",
+    "thumb": "https://k4g2vxw6uncbwvnl.public.blob.vercel-storage.com/sour-media/aya-hl-d5uoWdUwmGQJg2rJEZvyHC3xz7wuXM.jpg",
+    "id": "v24"
+  },
+  {
+    "title": "Zach interviews Dash",
+    "shelf": "full",
+    "label": "Zach × Dash",
+    "src": "v/zach-dash-full.mp4",
+    "thumb": "v/zach-dash-full.jpg",
+    "id": "v25"
+  },
+  {
+    "title": "Zach and Dash: the best moments",
+    "shelf": "highlights",
+    "label": "Zach × Dash",
+    "src": "v/zach-dash-hl.mp4",
+    "thumb": "v/zach-dash-hl.jpg",
+    "id": "v26"
+  },
+  {
+    "title": "Mikko interviews his dad",
+    "shelf": "adult-full",
+    "label": "Mikko × his dad",
+    "src": "v/mikko-dad-full.mp4",
+    "thumb": "v/mikko-dad-full.jpg",
+    "id": "v27"
+  },
+  {
+    "title": "Aya interviews Derek",
+    "shelf": "adult-full",
+    "label": "Aya × Derek",
+    "src": "v/aya-derek-full.mp4",
+    "thumb": "v/aya-derek-full.jpg",
+    "id": "v28"
+  },
+  {
+    "title": "Mikko and his dad: the best moments",
+    "shelf": "adult-highlights",
+    "label": "Mikko × his dad",
+    "src": "v/mikko-dad-hl.mp4",
+    "thumb": "v/mikko-dad-hl.jpg",
+    "id": "v29"
+  },
+  {
+    "title": "Aya and Derek: the best moments",
+    "shelf": "adult-highlights",
+    "label": "Aya × Derek",
+    "src": "v/aya-derek-hl.mp4",
+    "thumb": "v/aya-derek-hl.jpg",
+    "id": "v30"
+  }
 ];
   vids = VIDEOS;
   {
