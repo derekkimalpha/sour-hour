@@ -37,6 +37,23 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px}
 .shelf{margin-top:34px}
 .shelf h3{font-size:20px;margin:0 0 12px;color:var(--g)}
 .empty{color:var(--soft)}
+.kid{margin-top:38px}
+.kid h3{font-size:26px;margin:0 0 4px;color:var(--g)}
+.kid .kn{color:var(--soft);font-size:14px;margin:0 0 12px}
+.kgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.kgrid{grid-template-columns:1fr}}
+.slot{background:var(--card);border:2px solid #1f2a17;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.slot .th{aspect-ratio:16/9;background:#000 center/cover no-repeat;border:0;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;width:100%}
+.slot .th span{width:46px;height:46px;border-radius:50%;background:rgba(124,255,42,.9);display:flex;align-items:center;justify-content:center}
+.slot .tx{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.slot .lv{font-size:12px;font-weight:600;color:var(--o);text-transform:uppercase;letter-spacing:.04em}
+.slot .g{font-weight:600;line-height:1.2}
+.slot .bt{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.slot .bt button{font:inherit;font-size:13px;font-weight:600;border-radius:999px;padding:5px 11px;cursor:pointer;border:1.5px solid var(--g);background:transparent;color:var(--ink);min-height:32px}
+.slot .bt button.p{background:var(--g);color:#071000}
+.slot.soon{border-style:dashed;border-color:#3a3a2a}
+.slot.soon .ph{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:14px;text-align:center;padding:12px;background:#080907}
 dialog{border:0;padding:0;background:#000;color:var(--ink);width:min(1100px,94vw);border-radius:14px}
 dialog::backdrop{background:rgba(0,0,0,.85)}
 .player{aspect-ratio:16/9;width:100%;background:#000}
@@ -99,7 +116,7 @@ footer{color:var(--soft);font-size:14px;text-align:center;border-top:1px solid #
 <section class="band">
   <div class="wrap">
     <h2>Watch the episodes</h2>
-    <p class="sub">New episodes are added as they're finished.</p>
+    <p class="sub">Find your host. Every card plays the highlights first, or the full episode.</p>
     <p class="etq"><b>A note on Mikko's expert interview.</b> Mikko sat down with soccer coach Ayinde Cole for his expert interview, but a recording error meant the conversation wasn't captured, so there's no episode for it. They talked about the World Cup and who might win it, their favorite pro teams, and why school matters just as much as the sport if you want to play in college.</p>
     <p class="etq"><b>Still to come.</b> Finley's expert interview with Chris Mangless is this Thursday, and Gibby's expert interview is being booked. Their episodes will be added here as soon as they're edited. A few episodes aren't shared here for privacy reasons.</p>
     <div id="shelves"><p class="empty">Loading episodes…</p></div>
@@ -122,6 +139,8 @@ footer{color:var(--soft);font-size:14px;text-align:center;border-top:1px solid #
     { name: 'Ernie Batongmalaque', about: 'Competitive hunter', host: 'Zach' },
     { name: 'Ayinde Cole', about: 'Soccer coach', host: 'Mikko' },
     { name: 'Rob Nilsson', about: 'Independent filmmaker; his film Northern Lights won at Cannes', host: 'Sydney' },
+    { name: 'Chantal Hildebrand', about: 'Executive Director of Alliance for Girls', host: 'Aya' },
+    { name: 'Chris Mangless', about: 'Chef and restaurateur known as The Traveling Chef; runs Three Three Five in Green Bay', host: 'Finley', soon: 'Interview this Thursday' },
     { name: 'Frank Sohn', about: 'Host of the CPQ Podcast, 400+ episodes over nearly 10 years', host: 'Hendrik' }
   ];
   const SHELVES = [
@@ -132,7 +151,7 @@ footer{color:var(--soft);font-size:14px;text-align:center;border-top:1px solid #
   ];
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   document.getElementById('experts').innerHTML = EXPERTS.map((e) =>
-    '<div class="ex"><div class="n">' + esc(e.name) + '</div><div>' + esc(e.about) + '</div><div class="h">Interviewed by ' + esc(e.host) + '</div></div>').join('');
+    '<div class="ex"><div class="n">' + esc(e.name) + '</div><div>' + esc(e.about) + '</div><div class="h">' + (e.soon ? esc(e.soon) + ' with ' : 'Interviewed by ') + esc(e.host) + '</div></div>').join('');
 
   let vids = [];
   const dlg = document.getElementById('dlg'), player = document.getElementById('player');
@@ -479,14 +498,42 @@ footer{color:var(--soft);font-size:14px;text-align:center;border-top:1px solid #
 ];
   vids = VIDEOS;
   {
-    const html = SHELVES.map(([key, name]) => {
-      const list = vids.filter((v) => v.shelf === key);
-      if (!list.length) return '';
-      return '<div class="shelf"><h3>' + esc(name) + '</h3><div class="grid">' + list.map((v) => {
-        const thumb = v.thumb || (v.file ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(v.file) + '&sz=w640' : '');
-        return '<button type="button" class="vc" data-id="' + esc(v.id) + '"><span class="th" style="background-image:url(&quot;' + esc(thumb) + '&quot;)"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="#071000"/></svg></span></span>' +
-          '<span class="tx"><span class="t">' + esc(v.title) + '</span><span class="k">' + esc(v.label) + '</span></span></button>';
-      }).join('') + '</div></div>';
+    /* Organized by student (Dec 15): one row per kid, their 4 interviews in order, each with Full and Highlights. */
+    const LEVELS = [['full', 'highlights', 'Interview 1 · LL student'], ['staff-full', 'staff-highlights', 'Interview 2 · Alpha staff'], ['adult-full', 'adult-highlights', 'Interview 3 · Any adult'], ['expert-full', 'expert-highlights', 'Interview 4 · Expert']];
+    const KIDS = ['Aya', 'Finley', 'Gibby', 'Hendrik', 'Mikko', 'Sydney', 'Zach'];
+    /* What to show in an empty slot. Keyed "Kid|level index". */
+    const SOON = {
+      'Aya|3': 'Chantal Hildebrand · episode coming soon',
+      'Finley|2': 'His dad · episode coming soon',
+      'Finley|3': 'Chris Mangless · interview this Thursday',
+      'Gibby|2': 'Episode coming soon',
+      'Gibby|3': 'Expert being booked',
+      'Mikko|0': 'Not shared for privacy',
+      'Mikko|3': 'Ayinde Cole · not recorded (see note above)'
+    };
+    const kidOf = (v) => String(v.label || '').split('×')[0].trim();
+    const guestOf = (v) => String(v.label || '').split('×').slice(1).join('×').trim();
+    const playBtn = '<span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="#071000"/></svg></span>';
+    const html = KIDS.map((kid) => {
+      const mine = vids.filter((v) => kidOf(v) === kid);
+      const cells = [];
+      LEVELS.forEach(([fk, hk, lvl], li) => {
+        const fulls = mine.filter((v) => v.shelf === fk);
+        if (!fulls.length) {
+          const note = SOON[kid + '|' + li];
+          if (note) cells.push('<div class="slot soon"><div class="ph">' + esc(note) + '</div><div class="tx"><span class="lv">' + esc(lvl) + '</span></div></div>');
+          return;
+        }
+        fulls.forEach((f) => {
+          const h = mine.find((v) => v.shelf === hk && v.label === f.label);
+          const thumb = (h && h.thumb) || f.thumb || '';
+          cells.push('<div class="slot"><button type="button" class="th" data-id="' + esc(h ? h.id : f.id) + '" aria-label="Play ' + esc(f.label) + '" style="background-image:url(&quot;' + esc(thumb) + '&quot;)">' + playBtn + '</button>' +
+            '<div class="tx"><span class="lv">' + esc(lvl) + '</span><span class="g">' + esc(guestOf(f)) + '</span>' +
+            '<span class="bt">' + (h ? '<button type="button" class="p" data-id="' + esc(h.id) + '">Highlights</button>' : '') + '<button type="button"' + (h ? '' : ' class="p"') + ' data-id="' + esc(f.id) + '">Full episode</button></span></div></div>');
+        });
+      });
+      if (!cells.length) return '';
+      return '<div class="kid"><h3>' + esc(kid) + '</h3><div class="kgrid">' + cells.join('') + '</div></div>';
     }).join('');
     const el = document.getElementById('shelves');
     el.innerHTML = html || '<p class="empty">Episodes are coming soon.</p>';
