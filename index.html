@@ -53,6 +53,7 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px}
 .slot .bt button{font:inherit;font-size:13px;font-weight:600;border-radius:999px;padding:5px 11px;cursor:pointer;border:1.5px solid var(--g);background:transparent;color:var(--ink);min-height:32px}
 .slot .bt button.p{background:var(--g);color:#071000}
 .slot.soon{border-style:dashed;border-color:#3a3a2a}
+.slot.soon .ph.long{aspect-ratio:auto;min-height:0;font-size:13px;line-height:1.45;text-align:left;align-items:flex-start}
 .slot.soon .ph{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:14px;text-align:center;padding:12px;background:#080907}
 dialog{border:0;padding:0;background:#000;color:var(--ink);width:min(1100px,94vw);border-radius:14px}
 dialog::backdrop{background:rgba(0,0,0,.85)}
@@ -117,7 +118,6 @@ footer{color:var(--soft);font-size:14px;text-align:center;border-top:1px solid #
   <div class="wrap">
     <h2>Watch the episodes</h2>
     <p class="sub">Find your host. Every card plays the highlights first, or the full episode.</p>
-    <p class="etq"><b>A note on Mikko's expert interview.</b> Mikko sat down with soccer coach Ayinde Cole for his expert interview, but a recording error meant the conversation wasn't captured, so there's no episode for it. They talked about the World Cup and who might win it, their favorite pro teams, and why school matters just as much as the sport if you want to play in college.</p>
     <p class="etq"><b>Still to come.</b> Finley's expert interview with Chris Mangless is this Thursday, and Gibby's expert interview is being booked. Their episodes will be added here as soon as they're edited. A few episodes aren't shared here for privacy reasons.</p>
     <div id="shelves"><p class="empty">Loading episodes…</p></div>
   </div>
@@ -554,7 +554,7 @@ footer{color:var(--soft);font-size:14px;text-align:center;border-top:1px solid #
       'Finley|3': 'Chris Mangless · interview this Thursday',
       'Gibby|3': 'Expert being booked',
       'Mikko|0': 'Not shared for privacy',
-      'Mikko|3': 'Ayinde Cole · not recorded (see note above)'
+      'Mikko|3': 'Ayinde Cole, soccer coach. A recording error meant this one wasn\u2019t captured. They talked about the World Cup, their favorite pro teams, and why school matters as much as the sport if you want to play in college.'
     };
     const kidOf = (v) => String(v.label || '').split('×')[0].trim();
     const guestOf = (v) => String(v.label || '').split('×').slice(1).join('×').trim();
@@ -566,7 +566,7 @@ footer{color:var(--soft);font-size:14px;text-align:center;border-top:1px solid #
         const fulls = mine.filter((v) => v.shelf === fk);
         if (!fulls.length) {
           const note = SOON[kid + '|' + li];
-          if (note) cells.push('<div class="slot soon"><div class="ph">' + esc(note) + '</div><div class="tx"><span class="lv">' + esc(lvl) + '</span></div></div>');
+          if (note) cells.push('<div class="slot soon"><div class="ph' + (note.length > 60 ? ' long' : '') + '">' + esc(note) + '</div><div class="tx"><span class="lv">' + esc(lvl) + '</span></div></div>');
           return;
         }
         fulls.forEach((f) => {
