@@ -118,7 +118,7 @@ footer{color:var(--soft);font-size:14px;text-align:center;border-top:1px solid #
   <div class="wrap">
     <h2>Watch the episodes</h2>
     <p class="sub">Find your host. Every card plays the highlights first, or the full episode.</p>
-    <p class="etq"><b>Still to come.</b> Finley's expert interview with Chris Mangless is this Thursday, and Gibby's expert interview is being booked. Their episodes will be added here as soon as they're edited. A few episodes aren't shared here for privacy reasons.</p>
+    <p class="etq"><b>Still to come.</b> Gibby's expert interview is being booked, and his episode will be added here once it's edited. Finley's interview with Chris Mangless is up as a transcript in Expert guests. A few episodes aren't shared here for privacy reasons.</p>
     <div id="shelves"><p class="empty">Loading episodes…</p></div>
   </div>
 </section>
@@ -140,7 +140,7 @@ footer{color:var(--soft);font-size:14px;text-align:center;border-top:1px solid #
     { name: 'Ayinde Cole', about: 'Soccer coach', host: 'Mikko' },
     { name: 'Rob Nilsson', about: 'Independent filmmaker; his film Northern Lights won at Cannes', host: 'Sydney' },
     { name: 'Chantal Hildebrand', about: 'Executive Director of Alliance for Girls', host: 'Aya' },
-    { name: 'Chris Mangless', about: 'Chef and restaurateur known as The Traveling Chef; runs Three Three Five in Green Bay', host: 'Finley', soon: 'Interview this Thursday' },
+    { name: 'Chris Mangless', about: 'Chef and restaurateur known as The Traveling Chef; runs Three Three Five in Green Bay', host: 'Finley', link: 'https://otter.ai/u/cicUZea4myThftstRzOJgc-VW5k', linkLabel: 'Read the interview transcript' },
     { name: 'Frank Sohn', about: 'Host of the CPQ Podcast, 400+ episodes over nearly 10 years', host: 'Hendrik' }
   ];
   const SHELVES = [
@@ -151,7 +151,7 @@ footer{color:var(--soft);font-size:14px;text-align:center;border-top:1px solid #
   ];
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   document.getElementById('experts').innerHTML = EXPERTS.map((e) =>
-    '<div class="ex"><div class="n">' + esc(e.name) + '</div><div>' + esc(e.about) + '</div><div class="h">' + (e.soon ? esc(e.soon) + ' with ' : 'Interviewed by ') + esc(e.host) + '</div></div>').join('');
+    '<div class="ex"><div class="n">' + esc(e.name) + '</div><div>' + esc(e.about) + '</div><div class="h">' + (e.soon ? esc(e.soon) + ' with ' : 'Interviewed by ') + esc(e.host) + '</div>' + (e.link ? '<a class="h" href="' + esc(e.link) + '" target="_blank" rel="noopener">' + esc(e.linkLabel || 'Open') + ' ↗</a>' : '') + '</div>').join('');
 
   let vids = [];
   const dlg = document.getElementById('dlg'), player = document.getElementById('player');
