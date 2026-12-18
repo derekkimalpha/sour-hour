@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sour Hour loop</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+video{width:100vw;height:100vh;object-fit:contain;background:#000;display:block}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(0,0,0,.55);color:#f4f1e6;font:600 22px/1.3 system-ui,sans-serif;cursor:pointer;border:0;width:100%}
+#start b{background:#7cff2a;color:#071000;padding:16px 28px;border-radius:999px;font-size:24px}
+#start small{font-weight:400;font-size:15px;opacity:.8}
+</style></head>
+<body>
+<video id="v" src="v/loop.mp4" poster="v/loop.jpg" loop playsinline preload="auto"></video>
+<button id="start" type="button"><b>&#9654; Start the Sour Hour loop</b><small>Plays full screen with sound and repeats forever</small></button>
+<script>
+const v=document.getElementById('v'),s=document.getElementById('start');
+s.addEventListener('click',async()=>{s.remove();try{await v.play();}catch(e){v.muted=true;v.play();}
+const el=document.documentElement;(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el);});
+v.addEventListener('ended',()=>{v.currentTime=0;v.play();});
+</script>
+</body></html>
